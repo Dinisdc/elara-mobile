@@ -1,1 +1,164 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1c">
+<title>ELARA Mobile</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080f1c;
+  color: #e5f4ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  color: #75d9ff;
+  letter-spacing: 8px;
+  font-size: 26px;
+  border-bottom: 1px solid #24445c;
+}
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 25px 20px 100px;
+}
+.avatar {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 25px;
+  border: 2px solid #61d7ff;
+  box-shadow: 0 0 30px #164c70;
+}
+h2 { color: #a9e8ff; }
+p { line-height: 1.6; }
+button {
+  background: #12354e;
+  color: #a9e8ff;
+  border: 1px solid #61d7ff;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  background: #142235;
+  border: 1px solid #34485e;
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #101c2c;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+}
+nav button {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  margin: 0;
+}
+section { display: none; }
+section.active { display: block; }
+small { color: #8295ab; }
+</style>
+</head>
+<body>
+
+<header>ELARA</header>
+
+<main>
+<section id="inicio" class="active">
+
+<img class="avatar" src="elara.jpg"
+alt="Retrato da ELARA"
+onerror="this.style.display='none'">
+
+<h2>Olá! ❤️</h2>
+<p>Estou pronta.<br>
+O que vamos construir hoje?</p>
+
+<input id="mensagem"
+placeholder="Escreve uma mensagem...">
+
+<button onclick="enviar()">Enviar</button>
+<button onclick="voz()">🎙️ Voz</button>
+
+<p id="resposta"></p>
+<small>ELARA Mobile v0.1 — Protótipo</small>
+</section>
+
+<section id="apex">
+<h2>ÁPEX</h2>
+<p>Centro de gestão empresarial</p>
+<p>Projetos · Financiamento</p>
+<p>Documentação · Estratégia</p>
+<small>Funcionalidades em desenvolvimento</small>
+</section>
+
+<section id="agenda">
+<h2>Agenda</h2>
+<p>Compromissos e tarefas</p>
+<small>Funcionalidade em desenvolvimento</small>
+</section>
+
+<section id="memoria">
+<h2>ELARA Intelligence</h2>
+<p>Personalidade v1.0</p>
+<p>Identidade visual v1.0</p>
+<p>Identidade vocal v1.0</p>
+<p>Memória e inteligência v1.0</p>
+<small>Configurações definidas.
+Integração técnica pendente.</small>
+</section>
+</main>
+
+<nav>
+<button onclick="abrir('inicio')">🏠<br>Início</button>
+<button onclick="abrir('apex')">🏢<br>ÁPEX</button>
+<button onclick="abrir('agenda')">📅<br>Agenda</button>
+<button onclick="abrir('memoria')">🧠<br>Memória</button>
+</nav>
+
+<script>
+function abrir(id) {
+  document.querySelectorAll('section')
+  .forEach(s => s.classList.remove('active'));
+  document.getElementById(id)
+  .classList.add('active');
+}
+
+function enviar() {
+  const mensagem =
+  document.getElementById('mensagem').value.trim();
+  if (!mensagem) return;
+  document.getElementById('resposta').textContent =
+  '❤️ Mensagem recebida. A ligação à inteligência artificial ainda está em desenvolvimento.';
+}
+
+function voz() {
+  const texto = new SpeechSynthesisUtterance(
+  'Olá! Sou a Elara. Vamos construir o futuro.');
+  texto.lang = 'pt-PT';
+  texto.rate = 0.95;
+  window.speechSynthesis.speak(texto);
+}
+</script>
+
+</body>
+</html>
+
